@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Palette — "ops console": cool paper, deep teal ink, saffron status signal.
+  paper   #F2F4F3   ink    #1B2428   teal   #0F4C5C
+  slate   #5B6B73   saffron #E3A72F (status/running; never body text on paper)
+*/
+
+@theme inline {
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+  --font-heading: var(--font-plex-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-signal: var(--signal);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --background: #f2f4f3;
+  --foreground: #1b2428;
+  --card: #f8f9f9;
+  --card-foreground: #1b2428;
+  --popover: #f8f9f9;
+  --popover-foreground: #1b2428;
+  --primary: #0f4c5c;
+  --primary-foreground: #f2f4f3;
+  --secondary: #e2e7e6;
+  --secondary-foreground: #1b2428;
+  --muted: #e2e7e6;
+  --muted-foreground: #4d5c63; /* slate darkened for AA on paper */
+  --accent: #dbe8ea;
+  --accent-foreground: #0f4c5c;
+  --destructive: #b3261e;
+  --border: #c9d2d1;
+  --input: #c9d2d1;
+  --ring: #0f4c5c;
+  --signal: #e3a72f;
+  --radius: 0.375rem;
+}
+
+.dark {
+  --background: #0e1a1e;
+  --foreground: #e3eae8;
+  --card: #13242a;
+  --card-foreground: #e3eae8;
+  --popover: #13242a;
+  --popover-foreground: #e3eae8;
+  --primary: #6fbcc4;
+  --primary-foreground: #0e1a1e;
+  --secondary: #1b3038;
+  --secondary-foreground: #e3eae8;
+  --muted: #1b3038;
+  --muted-foreground: #9fb1b3;
+  --accent: #1b3038;
+  --accent-foreground: #e3eae8;
+  --destructive: #f2867f;
+  --border: #25404a;
+  --input: #25404a;
+  --ring: #6fbcc4;
+  --signal: #f0b84a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

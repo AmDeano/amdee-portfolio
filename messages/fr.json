@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "title": "AmDee — Ingénieur Full Stack & DevOps",
+    "description": "Abdelilah Melhaoui (AmDee) : ingénieur Full Stack & DevOps à Casablanca. CI/CD, Docker, automatisations auto-hébergées et applications web qui passent en production."
+  },
+  "nav": {
+    "label": "Principale",
+    "home": "Accueil",
+    "projects": "Projets",
+    "services": "Services",
+    "about": "À propos",
+    "resume": "CV",
+    "blog": "Blog",
+    "contact": "Contact",
+    "skip": "Aller au contenu"
+  },
+  "theme": {
+    "toggle": "Changer de thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système"
+  },
+  "locale": {
+    "label": "Langue",
+    "en": "English",
+    "fr": "Français"
+  },
+  "home": {
+    "name": "Abdelilah Melhaoui",
+    "role": "Ingénieur Full Stack & DevOps",
+    "status": "Ingénieur DevOps/DevSecOps chez TYTHON, Casablanca.",
+    "availability": "Disponible pour des missions freelance choisies."
+  },
+  "pages": {
+    "projects": "Projets",
+    "services": "Services",
+    "about": "À propos",
+    "resume": "CV",
+    "contact": "Contact",
+    "blog": "Blog",
+    "pending": "Cette page est en construction. Le contenu arrive dans la prochaine version."
+  },
+  "notFound": {
+    "title": "404 — rien de déployé ici",
+    "body": "Ce chemin ne correspond à aucune page. Vérifiez l'URL ou revenez à l'accueil.",
+    "home": "Aller à l'accueil"
+  },
+  "footer": {
+    "built": "Construit avec Next.js, déployé sur Vercel.",
+    "source": "Code source"
+  }
+}
