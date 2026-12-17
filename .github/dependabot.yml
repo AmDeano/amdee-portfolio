@@ -10,7 +10,4 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
-  # Phase 4 adds the Dockerfile; Dependabot simply finds nothing until then.
-  - package-ecosystem: docker
-    directory: /
-    schedule: { interval: weekly }
+  # Phase 4: add a `docker` entry once the Dockerfile exists.
