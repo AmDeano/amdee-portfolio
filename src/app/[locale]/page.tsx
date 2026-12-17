@@ -1,20 +1,54 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { PipelineCard } from "@/components/site/pipeline-card";
+import { buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { links } from "@/lib/links";
+import { cn } from "@/lib/utils";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("home");
 
-  // Phase 1 hero stub. Full home (services, projects, timeline, CTA) lands in phase 2.
+  // Phase 1.5: hero only. Trust strip, services, projects, timeline, stats, CTA follow after review.
   return (
-    <section className="mx-auto max-w-5xl px-5 py-20 sm:py-28">
-      <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">{t("name")}</h1>
-      <p className="mt-4 text-xl text-primary sm:text-2xl">{t("role")}</p>
-      <p className="mt-8 flex items-baseline gap-2 font-mono text-sm">
-        <span aria-hidden className="size-2 shrink-0 -translate-y-px rounded-full bg-signal" />
-        {t("status")}
-      </p>
-      <p className="mt-1 ps-4 font-mono text-sm text-muted-foreground">{t("availability")}</p>
+    <section className="relative isolate border-b">
+      <div aria-hidden className="absolute inset-0 -z-10 hero-grid" />
+      <div className="mx-auto grid max-w-site grid-cols-1 gap-x-8 gap-y-14 px-5 pt-14 pb-20 sm:pt-20 lg:grid-cols-12 lg:items-center lg:pt-24 lg:pb-28">
+        <div className="lg:col-span-7">
+          <h1 className="text-hero font-extrabold tracking-[-0.02em] [font-stretch:125%]">{t("title")}</h1>
+
+          <p className="mt-6 max-w-[58ch] text-lg leading-relaxed text-muted-foreground">
+            {t.rich("lede", { name: (c) => <strong className="font-semibold text-foreground">{c}</strong> })}
+          </p>
+
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <a href={links.fiverr} className={buttonVariants({ size: "xl" })}>
+              {t("hire")}
+            </a>
+            <Link href="/projects" className={cn(buttonVariants({ variant: "secondary", size: "xl" }))}>
+              {t("work")}
+            </Link>
+          </div>
+          <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+            <span className="flex items-center gap-2 text-foreground">
+              <span aria-hidden className="relative flex size-2">
+                <span className="absolute inset-0 rounded-full bg-pass motion-safe:animate-ping motion-safe:[animation-iteration-count:3]" />
+                <span className="relative size-2 rounded-full bg-pass" />
+              </span>
+              {t("available")}
+            </span>
+            <a
+              href={links.upwork}
+              className="underline decoration-signal underline-offset-4 hover:text-foreground"
+            >
+              {t("upwork")}
+            </a>
+          </p>
+        </div>
+
+        <PipelineCard className="lg:col-span-5" />
+      </div>
     </section>
   );
 }

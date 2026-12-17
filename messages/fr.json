@@ -26,10 +26,28 @@
     "fr": "Français"
   },
   "home": {
-    "name": "Abdelilah Melhaoui",
-    "role": "Ingénieur Full Stack & DevOps",
-    "status": "Ingénieur DevOps/DevSecOps chez TYTHON, Casablanca.",
-    "availability": "Disponible pour des missions freelance choisies."
+    "available": "Disponible pour des missions freelance",
+    "title": "Je construis, sécurise et livre vos applications.",
+    "lede": "Je suis <name>Abdelilah Melhaoui</name> (AmDee), ingénieur full stack et DevOps, actuellement DevOps/DevSecOps chez TYTHON à Casablanca. Je mets en place le CI/CD, Docker et Kubernetes qui amènent votre application en production, et les contrôles de sécurité qui l'y maintiennent.",
+    "hire": "Me recruter sur Fiverr",
+    "work": "Voir mes projets",
+    "upwork": "Vous préférez Upwork ? J'y suis aussi.",
+    "pipeline": {
+      "label": "Exemple d'exécution de pipeline",
+      "title": "pipeline de démo, branche main",
+      "queued": "en attente",
+      "running": "en cours",
+      "passed": "réussi",
+      "lint": "eslint, prettier",
+      "test": "vitest, playwright",
+      "sonar": "quality gate",
+      "trivy": "scan d'image",
+      "build": "docker buildx",
+      "deploy": "rolling update",
+      "deployed": "déployé",
+      "rerun": "Relancer",
+      "done": "Pipeline réussi. Déployé sur amdee.dev."
+    }
   },
   "pages": {
     "projects": "Projets",

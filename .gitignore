@@ -49,3 +49,6 @@ next-env.d.ts
 
 # local tool output
 /graphify-out/
+
+# Claude Code local session notes (not shared)
+CLAUDE.local.md

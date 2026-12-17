@@ -6,10 +6,10 @@ import { ThemeToggle } from "./theme-toggle";
 export function SiteHeader() {
   return (
     <header className="border-b">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
+      <div className="mx-auto flex max-w-site flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3">
         {/* Shell-prompt wordmark: the one terminal motif in the chrome. */}
         <Link href="/" className="font-mono text-sm font-medium">
-          <span className="text-primary">amdee</span>
+          <span className="text-signal-ink">amdee</span>
           <span className="text-muted-foreground">@casa:~$</span>
           <span
             aria-hidden

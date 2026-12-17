@@ -20,7 +20,9 @@ export function buildCsp({
     // 'strict-dynamic' lets nonce'd scripts load their own deps; host list is a CSP2 fallback.
     // 'unsafe-eval' only in dev: React uses eval for error overlays.
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' ${TURNSTILE}${extra}${isDev ? " 'unsafe-eval'" : ""}`,
-    `style-src 'self' 'nonce-${nonce}'`,
+    // Dev tools (indicator, error overlay) inject un-nonced <style> tags. A nonce makes browsers
+    // ignore 'unsafe-inline', so dev drops the nonce; production stays nonce-only.
+    `style-src 'self' ${isDev ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
     // style="" attributes (React/Framer Motion inline styles). Not scripts; low risk.
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' blob: data:",

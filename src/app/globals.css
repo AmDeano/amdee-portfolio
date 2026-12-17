@@ -5,15 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Palette — "ops console": cool paper, deep teal ink, saffron status signal.
-  paper   #F2F4F3   ink    #1B2428   teal   #0F4C5C
-  slate   #5B6B73   saffron #E3A72F (status/running; never body text on paper)
+  "Deploy log" system. One accent (amber: actions, running state, cursor),
+  one status colour (pass: green, only for passed/healthy states).
+  ink    #0B1118  raised #111A23  line  #1E2A36   (dark)
+  paper  #EDEFEA  raised #F6F7F3  line  #CCD2CC   (light)
+  amber  #F2A51A  amber-ink #8A5800 (amber as text on paper)
+  pass   #3FBF73 / #1D7A42
 */
 
 @theme inline {
-  --font-sans: var(--font-plex-sans);
-  --font-mono: var(--font-plex-mono);
-  --font-heading: var(--font-plex-sans);
+  --font-sans: var(--font-archivo);
+  --font-heading: var(--font-archivo);
+  --font-mono: var(--font-martian);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -34,56 +37,81 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-pass: var(--pass);
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --radius-sm: 2px;
+  --radius-md: 3px;
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-xl: 6px;
+
+  --shadow-raised: var(--raised-shadow);
+
+  /* Type scale: hero and section display sizes; body uses Tailwind's scale. */
+  --text-hero: clamp(2.6rem, 1.55rem + 4.4vw, 5.1rem);
+  --text-hero--line-height: 0.98;
+  --text-display: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+  --text-display--line-height: 1.05;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 300ms;
+
+  --container-site: 75rem; /* 1200px */
 }
 
 :root {
-  --background: #f2f4f3;
-  --foreground: #1b2428;
-  --card: #f8f9f9;
-  --card-foreground: #1b2428;
-  --popover: #f8f9f9;
-  --popover-foreground: #1b2428;
-  --primary: #0f4c5c;
-  --primary-foreground: #f2f4f3;
-  --secondary: #e2e7e6;
-  --secondary-foreground: #1b2428;
-  --muted: #e2e7e6;
-  --muted-foreground: #4d5c63; /* slate darkened for AA on paper */
-  --accent: #dbe8ea;
-  --accent-foreground: #0f4c5c;
+  --background: #edefea;
+  --foreground: #121a21;
+  --card: #f6f7f3;
+  --card-foreground: #121a21;
+  --popover: #f6f7f3;
+  --popover-foreground: #121a21;
+  --primary: #f2a51a;
+  --primary-foreground: #1a1204;
+  --secondary: #e0e4de;
+  --secondary-foreground: #121a21;
+  --muted: #e0e4de;
+  --muted-foreground: #4a5661;
+  --accent: #e0e4de;
+  --accent-foreground: #121a21;
   --destructive: #b3261e;
-  --border: #c9d2d1;
-  --input: #c9d2d1;
-  --ring: #0f4c5c;
-  --signal: #e3a72f;
-  --radius: 0.375rem;
+  --border: #ccd2cc;
+  --input: #b9c0ba;
+  --ring: #8a5800;
+  --signal: #f2a51a;
+  --signal-ink: #8a5800;
+  --pass: #1d7a42;
+  --grid-line: rgb(18 26 33 / 0.045);
+  --raised-shadow: 0 1px 0 rgb(18 26 33 / 0.06), 0 18px 32px -18px rgb(18 26 33 / 0.35);
+  --radius: 4px;
 }
 
 .dark {
-  --background: #0e1a1e;
-  --foreground: #e3eae8;
-  --card: #13242a;
-  --card-foreground: #e3eae8;
-  --popover: #13242a;
-  --popover-foreground: #e3eae8;
-  --primary: #6fbcc4;
-  --primary-foreground: #0e1a1e;
-  --secondary: #1b3038;
-  --secondary-foreground: #e3eae8;
-  --muted: #1b3038;
-  --muted-foreground: #9fb1b3;
-  --accent: #1b3038;
-  --accent-foreground: #e3eae8;
+  --background: #0b1118;
+  --foreground: #e6eaee;
+  --card: #111a23;
+  --card-foreground: #e6eaee;
+  --popover: #111a23;
+  --popover-foreground: #e6eaee;
+  --primary: #f2a51a;
+  --primary-foreground: #1a1204;
+  --secondary: #17222d;
+  --secondary-foreground: #e6eaee;
+  --muted: #17222d;
+  --muted-foreground: #97a4b0;
+  --accent: #17222d;
+  --accent-foreground: #e6eaee;
   --destructive: #f2867f;
-  --border: #25404a;
-  --input: #25404a;
-  --ring: #6fbcc4;
-  --signal: #f0b84a;
+  --border: #1e2a36;
+  --input: #2a3846;
+  --ring: #f2a51a;
+  --signal: #f2a51a;
+  --signal-ink: #f5b43f;
+  --pass: #3fbf73;
+  --grid-line: rgb(230 234 238 / 0.035);
+  --raised-shadow: 0 1px 0 rgb(230 234 238 / 0.04), 0 18px 36px -16px rgb(0 0 0 / 0.7);
 }
 
 @layer base {
@@ -95,6 +123,14 @@
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    font-optical-sizing: auto;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-stretch: 118%;
+    text-wrap: balance;
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ring;
@@ -111,4 +147,13 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* Rack grid behind the hero: 48px cells, faded toward the edges. */
+@utility hero-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black 70%, transparent);
 }

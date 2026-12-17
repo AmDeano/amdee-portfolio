@@ -18,7 +18,7 @@ export function NavLinks() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label={t("label")} className="-mx-1.5 overflow-x-auto sm:-mx-2">
+    <nav aria-label={t("label")} className="-mx-1 overflow-x-auto sm:-mx-2">
       <ul className="flex text-sm whitespace-nowrap sm:gap-1">
         {items.map(({ href, key }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
@@ -28,7 +28,7 @@ export function NavLinks() {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "inline-flex min-h-8 items-center rounded-md px-1.5 text-muted-foreground transition-colors hover:text-foreground sm:px-2",
+                  "inline-flex min-h-8 items-center rounded-md px-1 text-muted-foreground transition-colors hover:text-foreground sm:px-2",
                   active && "text-foreground underline decoration-signal decoration-2 underline-offset-[6px]",
                 )}
               >

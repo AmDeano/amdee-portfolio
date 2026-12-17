@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Archivo, Martian_Mono } from "next/font/google";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -11,15 +11,16 @@ import { dirOf, routing } from "@/i18n/routing";
 import { env } from "@/lib/env";
 import "../globals.css";
 
-const plexSans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-plex-sans",
+// Archivo: one variable family, width axis stretched for headings (stencilled equipment labels).
+const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+// Martian Mono: anything a machine would print (prompt, pipeline, hashes, tags).
+const martian = Martian_Mono({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-martian",
 });
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
@@ -45,7 +46,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={locale}
       dir={dirOf(locale)}
-      className={`${plexSans.variable} ${plexMono.variable}`}
+      className={`${archivo.variable} ${martian.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-dvh flex-col">

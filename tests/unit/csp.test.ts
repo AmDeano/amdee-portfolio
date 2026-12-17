@@ -20,6 +20,15 @@ describe("buildCsp", () => {
     expect(directive(buildCsp({ nonce: "abc", isDev: true }), "script-src")).toContain("'unsafe-eval'");
   });
 
+  it("allows inline styles only in development", () => {
+    expect(directive(buildCsp({ nonce: "abc", isDev: false }), "style-src")).toBe(
+      "style-src 'self' 'nonce-abc'",
+    );
+    expect(directive(buildCsp({ nonce: "abc", isDev: true }), "style-src")).toBe(
+      "style-src 'self' 'unsafe-inline'",
+    );
+  });
+
   it("adds Umami only when configured", () => {
     expect(buildCsp({ nonce: "a", isDev: false })).not.toContain("umami");
     const csp = buildCsp({ nonce: "a", isDev: false, umamiOrigin: "https://umami.example.com" });

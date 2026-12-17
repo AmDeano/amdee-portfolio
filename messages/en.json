@@ -26,10 +26,28 @@
     "fr": "Français"
   },
   "home": {
-    "name": "Abdelilah Melhaoui",
-    "role": "Full Stack & DevOps Engineer",
-    "status": "DevOps/DevSecOps Engineer at TYTHON, Casablanca.",
-    "availability": "Available for selected freelance projects."
+    "available": "Available for freelance projects",
+    "title": "I build, secure and ship your apps.",
+    "lede": "I'm <name>Abdelilah Melhaoui</name> (AmDee), a full stack and DevOps engineer, currently DevOps/DevSecOps at TYTHON in Casablanca. I set up the CI/CD, Docker and Kubernetes that take your app to production, and the security checks that keep it there.",
+    "hire": "Hire me on Fiverr",
+    "work": "See my work",
+    "upwork": "Prefer Upwork? I'm there too.",
+    "pipeline": {
+      "label": "Demo pipeline run",
+      "title": "pipeline demo, branch main",
+      "queued": "queued",
+      "running": "running",
+      "passed": "passed",
+      "lint": "eslint, prettier",
+      "test": "vitest, playwright",
+      "sonar": "quality gate",
+      "trivy": "image scan",
+      "build": "docker buildx",
+      "deploy": "rolling update",
+      "deployed": "deployed",
+      "rerun": "Run again",
+      "done": "Pipeline passed. Deployed to amdee.dev."
+    }
   },
   "pages": {
     "projects": "Projects",

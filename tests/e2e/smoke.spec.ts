@@ -17,7 +17,7 @@ test("home renders with strict CSP and no console errors", async ({ page }) => {
   expect(csp).toMatch(/script-src 'self' 'nonce-[^']+' 'strict-dynamic'/);
   expect(csp).not.toMatch(/script-src[^;]*unsafe-inline/);
 
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Abdelilah Melhaoui");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("I build, secure and ship your apps.");
   await page.waitForLoadState("networkidle");
   expect(errors).toEqual([]);
 });

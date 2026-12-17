@@ -5,7 +5,7 @@ export async function SiteFooter() {
 
   return (
     <footer className="border-t">
-      <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-5 py-6 text-sm text-muted-foreground">
+      <div className="mx-auto flex max-w-site flex-wrap justify-between gap-2 px-5 py-6 text-sm text-muted-foreground">
         <p>© {new Date().getFullYear()} Abdelilah Melhaoui</p>
         <p>
           {t("built")}{" "}
