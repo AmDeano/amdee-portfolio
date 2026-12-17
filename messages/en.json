@@ -47,6 +47,64 @@
       "deployed": "deployed",
       "rerun": "Run again",
       "done": "Pipeline passed. Deployed to amdee.dev."
+    },
+    "trust": {
+      "title": "Where I've shipped",
+      "items": {
+        "tython": "Current role",
+        "igouv": "Internship",
+        "rsmoto": "Final-year project",
+        "ehei": "Engineering degree"
+      }
+    },
+    "services": {
+      "command": "ls services/",
+      "title": "What I can do for you",
+      "lede": "Fixed-scope work, ordered on Fiverr or Upwork. Each service ends with something running in production, not a report.",
+      "hire": "Hire for this",
+      "other": "Need something not listed?",
+      "otherBody": "Tell me what you're building. If it runs on a server, I can probably help.",
+      "ask": "Ask on Fiverr"
+    },
+    "projects": {
+      "command": "git log --projects",
+      "title": "Selected work",
+      "lede": "Real projects, described from their repositories. Where a number is missing, it says TODO.",
+      "problem": "Problem",
+      "result": "Result",
+      "private": "Private repo",
+      "code": "View code",
+      "architecture": "Architecture of {name}"
+    },
+    "experience": {
+      "command": "git log --oneline --graph career",
+      "title": "Experience",
+      "head": "HEAD",
+      "current": "current"
+    },
+    "github": {
+      "command": "gh api users/AmDeano",
+      "title": "On GitHub",
+      "snapshot": "Snapshot from 17 December 2026. Live data arrives in phase 3.",
+      "repos": "public repositories",
+      "languages": "Languages in public repos",
+      "recent": "Recently pushed",
+      "profile": "Open GitHub profile"
+    },
+    "cta": {
+      "title": "Have an app that needs to ship?",
+      "body": "Send me what you have: a repo, a server, or an idea. I reply with what I'd do and what it costs.",
+      "upwork": "Hire me on Upwork"
+    },
+    "palette": {
+      "open": "Open command palette",
+      "title": "Command palette",
+      "placeholder": "Jump to a section, switch language or theme…",
+      "empty": "No matching command.",
+      "sections": "Sections",
+      "language": "Language",
+      "theme": "Theme",
+      "hint": "to open"
     }
   },
   "pages": {
@@ -65,6 +123,7 @@
   },
   "footer": {
     "built": "Built with Next.js, deployed on Vercel.",
-    "source": "Source code"
+    "source": "Source code",
+    "social": "Elsewhere"
   }
 }

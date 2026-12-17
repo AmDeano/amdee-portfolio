@@ -42,3 +42,20 @@ test("unknown pages return a localized 404", async ({ page }) => {
   expect(res!.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("rien de déployé");
 });
+
+test("command palette jumps to a section and switches language", async ({ page }) => {
+  await page.goto("/en");
+  await page.waitForLoadState("networkidle"); // shortcut listener attaches on hydration
+  await page.keyboard.press("Control+k");
+  const input = page.getByRole("combobox");
+  await expect(input).toBeFocused();
+  await input.fill("experience");
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  await expect(page.getByRole("heading", { level: 2, name: "Experience" })).toBeInViewport();
+
+  await page.getByRole("button", { name: "Open command palette" }).click();
+  await page.getByRole("combobox").fill("fran");
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/fr$/);
+});

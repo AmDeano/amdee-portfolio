@@ -47,6 +47,64 @@
       "deployed": "déployé",
       "rerun": "Relancer",
       "done": "Pipeline réussi. Déployé sur amdee.dev."
+    },
+    "trust": {
+      "title": "Là où j'ai livré",
+      "items": {
+        "tython": "Poste actuel",
+        "igouv": "Stage",
+        "rsmoto": "Projet de fin d'études",
+        "ehei": "Diplôme d'ingénieur"
+      }
+    },
+    "services": {
+      "command": "ls services/",
+      "title": "Ce que je peux faire pour vous",
+      "lede": "Des missions au périmètre clair, à commander sur Fiverr ou Upwork. Chaque service se termine par quelque chose qui tourne en production, pas par un rapport.",
+      "hire": "Commander",
+      "other": "Besoin d'autre chose ?",
+      "otherBody": "Dites-moi ce que vous construisez. Si ça tourne sur un serveur, je peux sûrement aider.",
+      "ask": "Demander sur Fiverr"
+    },
+    "projects": {
+      "command": "git log --projects",
+      "title": "Projets choisis",
+      "lede": "De vrais projets, décrits à partir de leurs dépôts. Quand un chiffre manque, il est marqué TODO.",
+      "problem": "Problème",
+      "result": "Résultat",
+      "private": "Dépôt privé",
+      "code": "Voir le code",
+      "architecture": "Architecture de {name}"
+    },
+    "experience": {
+      "command": "git log --oneline --graph carriere",
+      "title": "Expérience",
+      "head": "HEAD",
+      "current": "actuel"
+    },
+    "github": {
+      "command": "gh api users/AmDeano",
+      "title": "Sur GitHub",
+      "snapshot": "Instantané du 17 décembre 2026. Les données en direct arrivent en phase 3.",
+      "repos": "dépôts publics",
+      "languages": "Langages des dépôts publics",
+      "recent": "Poussés récemment",
+      "profile": "Ouvrir le profil GitHub"
+    },
+    "cta": {
+      "title": "Une application à mettre en production ?",
+      "body": "Envoyez-moi ce que vous avez : un dépôt, un serveur ou une idée. Je réponds avec ce que je ferais et ce que ça coûte.",
+      "upwork": "Me recruter sur Upwork"
+    },
+    "palette": {
+      "open": "Ouvrir la palette de commandes",
+      "title": "Palette de commandes",
+      "placeholder": "Aller à une section, changer de langue ou de thème…",
+      "empty": "Aucune commande ne correspond.",
+      "sections": "Sections",
+      "language": "Langue",
+      "theme": "Thème",
+      "hint": "pour ouvrir"
     }
   },
   "pages": {
@@ -65,6 +123,7 @@
   },
   "footer": {
     "built": "Construit avec Next.js, déployé sur Vercel.",
-    "source": "Code source"
+    "source": "Code source",
+    "social": "Ailleurs"
   }
 }

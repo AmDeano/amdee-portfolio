@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { CommandPalette } from "./command-palette";
 import { LocaleSwitcher } from "./locale-switcher";
 import { NavLinks } from "./nav-links";
 import { ThemeToggle } from "./theme-toggle";
@@ -20,6 +21,7 @@ export function SiteHeader() {
           <NavLinks />
         </div>
         <div className="ms-auto flex items-center gap-1 sm:ms-0">
+          <CommandPalette />
           <LocaleSwitcher />
           <ThemeToggle />
         </div>

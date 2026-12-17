@@ -12,7 +12,9 @@ You are a senior full-stack + DevOps engineer. Build my **personal portfolio / r
 It must deploy to **two targets from the same codebase**:
 
 1. **Vercel** (primary, now) — Git integration, preview deployments per PR.
-2. **Oracle Cloud (OCI) Always Free VM** (later) — Docker container behind Caddy, deployed by GitHub Actions.
+2. **Oracle Cloud (OCI) Always Free VM** (later) — Docker container behind **Traefik v3** with my own **TLS certificate**, deployed by GitHub Actions.
+
+**Do not use Caddy anywhere in this project.** The reverse proxy is Traefik.
 
 Work in phases (see bottom). Before writing code, read this whole prompt, then show me a short plan + the folder tree and wait for my OK.
 
@@ -20,7 +22,7 @@ Work in phases (see bottom). Before writing code, read this whole prompt, then s
 
 - **Name:** Abdelilah Melhaoui — goes by **AmDee**
 - **Title:** DevOps / DevSecOps Engineer & Full Stack Developer — Bac+5 Software Engineering, EHEI Oujda (2026)
-- **Current position:** **DevOps / DevSecOps Engineer at TYTHON** (Casablanca) — GitLab CI/CD pipelines with merge-request gates, SonarQube, GitLab Container Registry, Dockerfiles + dev/test/prod Docker Compose, deployment on Proxmox VMs behind Caddy, K3s pilot. Show it first in the experience timeline as "Present", and use it as the main credibility signal for the DevOps services. Describe only my role and the tools — no internal names, IPs, client data or architecture details.
+- **Current position:** **DevOps / DevSecOps Engineer at TYTHON** (Casablanca) — GitLab CI/CD pipelines with merge-request gates, SonarQube, GitLab Container Registry, Dockerfiles + dev/test/prod Docker Compose, deployment on Proxmox VMs behind a reverse proxy, K3s pilot. Show it first in the experience timeline as "Present", and use it as the main credibility signal for the DevOps services. Describe only my role and the tools — no internal names, IPs, client data or architecture details.
 - **Location:** Casablanca, Morocco — open to remote / relocation (France, Germany)
 - **Languages:** Arabic (native), French (DELF B2), English (fluent), German (Goethe B1, B2 level)
 - **Experience:** DevOps/DevSecOps Engineer at TYTHON (current); ~5 years freelance Full Stack (Shopify, WordPress/WooCommerce, brand design); DevOps/DevSecOps internship at i-gouvernancia (Cyber Range on OpenStack); Python/Django REST internship at AGH Data Holding; PFE at RS Moto (Inventra SaaS)
@@ -42,18 +44,18 @@ Work in phases (see bottom). Before writing code, read this whole prompt, then s
 
 My GitHub is `AmDeano`. Read the repos (use `gh` if available) and write **honest** case studies: problem → my role → stack → architecture → results. Never invent metrics; put `TODO` where a number is needed.
 
-| Project                                                                                                                                                         | Repo                                                          | Visibility | Notes                                                                                     |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------- |
-| **Doclock** — doctor/dentist booking platform (web + mobile), live                                                                                              | `AmDeano/doclock`                                             | private    | Show screenshots + live link, **no code link**                                            |
-| **Inventra** — multi-tenant SaaS inventory (4 Spring Boot microservices + Gateway, Angular 18 + NgRx, PostgreSQL, invoices/PDF, barcode scanner)                | probably `AmDeano/System_gestion_stock` — **confirm with me** | private    | No code link                                                                              |
-| **Cyber Range** (internship) — OpenStack, Keycloak, Jenkins 10-stage pipeline, SonarQube/Trivy/Harbor, Terraform+Ansible, k3s+ArgoCD, Wazuh, Prometheus/Grafana | `AmDeano/cyber`                                               | private    | Company work: describe my part only (SOC/SIEM + PNetLab integration), no internal details |
-| **TYTHON — DevOps/DevSecOps (current job)**                                                                                                                     | no public repo                                                | —          | Experience entry, not a code case study; generic description only                         |
-| **DevOps technical test** — CI/CD, Docker, Proxmox deploy, monitoring                                                                                           | `AmDeano/tython-devops-test`                                  | public     | Link code                                                                                 |
-| **Hospital Management System** (2024)                                                                                                                           | `AmDeano/hospital-management-system`                          | public     |                                                                                           |
-| **Trading bot / platform** (2025, AI/ML)                                                                                                                        | `AmDeano/Trading-bot`                                         | public     |                                                                                           |
-| **CRM** (Hahn internship test)                                                                                                                                  | `AmDeano/CRM`, `hahn-crm-internship-2026(-frontend)`          | public     |                                                                                           |
-| **Ramadan Halal AI API** — Django REST, 58 endpoints, Celery                                                                                                    | no repo listed — ask me                                       | —          |                                                                                           |
-| Team projects (IoT DHT, EHEI Connect)                                                                                                                           | `IlyasDev-Quest/iot-dht-*`, `Ossama-Saidi/ehei-connect`       | public     | Label as "team project — contributor"                                                     |
+| Project                                                                                                                                                         | Repo                                                    | Visibility | Notes                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------- | ----------------------------------------------------------------------------------------- |
+| **Doclock** — doctor/dentist booking platform (web + mobile), live                                                                                              | `AmDeano/doclock`                                       | private    | Show screenshots + live link, **no code link**                                            |
+| **Inventra** — multi-tenant SaaS inventory (4 Spring Boot microservices + Gateway, Angular 18 + NgRx, PostgreSQL, invoices/PDF, barcode scanner)                | `AmDeano/System_gestion_stock` (confirmed)              | private    | No code link                                                                              |
+| **Cyber Range** (internship) — OpenStack, Keycloak, Jenkins 10-stage pipeline, SonarQube/Trivy/Harbor, Terraform+Ansible, k3s+ArgoCD, Wazuh, Prometheus/Grafana | `AmDeano/cyber`                                         | private    | Company work: describe my part only (SOC/SIEM + PNetLab integration), no internal details |
+| **TYTHON — DevOps/DevSecOps (current job)**                                                                                                                     | no public repo                                          | —          | Experience entry, not a code case study; generic description only                         |
+| **DevOps technical test** — CI/CD, Docker, Proxmox deploy, monitoring                                                                                           | `AmDeano/tython-devops-test`                            | public     | Link code                                                                                 |
+| **Hospital Management System** (2024)                                                                                                                           | `AmDeano/hospital-management-system`                    | public     |                                                                                           |
+| **Trading bot / platform** (2025, AI/ML)                                                                                                                        | `AmDeano/Trading-bot`                                   | public     |                                                                                           |
+| **CRM** (Hahn internship test)                                                                                                                                  | `AmDeano/CRM`, `hahn-crm-internship-2026(-frontend)`    | public     |                                                                                           |
+| **Ramadan Halal AI API** — Django REST, 58 endpoints, Celery                                                                                                    | no repo listed — ask me                                 | —          |                                                                                           |
+| Team projects (IoT DHT, EHEI Connect)                                                                                                                           | `IlyasDev-Quest/iot-dht-*`, `Ossama-Saidi/ehei-connect` | public     | Label as "team project — contributor"                                                     |
 
 Skip `octicode`, `comp`, `2025-ehei-repositoy`, `Web-Tech`, `Sessions-cockies` unless I say otherwise.
 
@@ -61,7 +63,7 @@ Skip `octicode`, `comp`, `2025-ehei-repositoy`, `Web-Tech`, `Sessions-cockies` u
 
 **Frontend**
 
-- **Next.js 15 (App Router) + React 19 + TypeScript (strict)**, pnpm
+- **Next.js 16 (App Router, `proxy.ts`) + React 19 + TypeScript (strict)**, pnpm
 - **Tailwind CSS v4 + shadcn/ui**, `lucide-react` icons, **Framer Motion** (respect `prefers-reduced-motion`)
 - **next-intl** for i18n: **English (default) + French** (structure ready for German/Arabic-RTL later)
 - Content as **MDX / typed content files** in `content/` (projects, services, experience) — no CMS
@@ -88,7 +90,7 @@ Skip `octicode`, `comp`, `2025-ehei-repositoy`, `Web-Tech`, `Sessions-cockies` u
 
 **Security (non-negotiable)**
 
-- Strict **Content-Security-Policy with nonces** set in `middleware.ts` (allow only self, Turnstile, Vercel analytics/Umami); no `unsafe-inline` scripts
+- Strict **Content-Security-Policy with nonces** set in `proxy.ts` (relax `style-src` in development only so Next.js dev tools render; production stays strict) (allow only self, Turnstile, Vercel analytics/Umami); no `unsafe-inline` scripts
 - Headers: HSTS (preload-ready), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` (camera/mic/geo off), `frame-ancestors 'none'`, `Cross-Origin-Opener-Policy: same-origin`
 - No secret ever reaches the client (`NEXT_PUBLIC_` only for Turnstile site key); `.env.example` documented, `.env*` git-ignored
 - Contact form: escape/strip HTML in emails, max lengths, reject URLs-only spam, generic error messages (no stack traces)
@@ -100,8 +102,17 @@ Skip `octicode`, `comp`, `2025-ehei-repositoy`, `Web-Tech`, `Sessions-cockies` u
 **Infra**
 
 - **Vercel:** Git integration, env vars per environment, preview deploys on PRs, production on `main`
-- **OCI (phase 4):** Ampere A1 (arm64) Ubuntu VM → Docker + Docker Compose → **Caddy** reverse proxy (automatic HTTPS) → app container. Image built **multi-arch (amd64 + arm64)** in GitHub Actions, pushed to **GHCR**, deployed via SSH action (`docker compose pull && up -d`) only after CI passes on `main`
-- VM hardening script/doc: SSH key-only, no root login, non-default user, **UFW** (22 from my IP only, 80, 443), OCI Security List matching, **fail2ban**, `unattended-upgrades`, Docker log rotation
+- **OCI (phase 4):** Ampere A1 (arm64) Ubuntu VM → Docker + Docker Compose → **Traefik v3** → app container. Image built **multi-arch (amd64 + arm64)** in GitHub Actions, pushed to **GHCR**, deployed via SSH action (`docker compose pull && up -d`) only after CI passes on `main`
+- **Traefik setup (security first):**
+  - Entrypoints `web` (:80, permanent redirect to HTTPS only) and `websecure` (:443). Only Traefik publishes ports; the app container has no published ports and sits on an internal Docker network.
+  - **TLS with my own certificate** via the file provider: `traefik/dynamic/tls.yml` loads `/certs/fullchain.pem` + `/certs/privkey.pem` (mounted **read-only**, `chmod 600`, owned by root, **never committed** — `.gitignore` + gitleaks). Default certificate set, `sniStrict: true`, TLS options `minVersion: VersionTLS12` (prefer 1.3), modern cipher suites only, `curvePreferences` X25519/P-256.
+  - If Cloudflare proxy is on: use a **Cloudflare Origin CA certificate**, SSL mode **Full (strict)**, and configure `forwardedHeaders.trustedIPs` with Cloudflare IP ranges so real client IPs reach logs/rate limits. Keep a commented ACME (Let's Encrypt DNS-01 via Cloudflare) alternative in the config, disabled.
+  - Docker provider with `exposedByDefault: false`; routers/services defined by labels on the app only. Docker socket **not mounted into Traefik directly** — go through `tecnativa/docker-socket-proxy` (read-only, CONTAINERS=1 only) on a separate internal network.
+  - Middlewares: HTTPS redirect, `rateLimit` (global safety net; app-level Upstash limit stays), HSTS + `X-Content-Type-Options` as defense in depth (the app keeps the CSP — don't set it twice).
+  - **Dashboard and API disabled** in production (if enabled for debugging: bound to localhost only, reached via SSH tunnel, basic auth with hashed password).
+  - Access logs in JSON, Docker log rotation, Traefik container runs read-only with `no-new-privileges`.
+  - **Certificate expiry check:** GitHub Actions weekly cron (or script) using `openssl s_client` that fails/notifies 30 days before expiry, plus a documented renewal procedure.
+- VM hardening script/doc: SSH key-only, no root login, non-default user, **UFW** (22 from my IP only, 80 and 443 for Traefik), OCI Security List matching, **fail2ban**, `unattended-upgrades`, Docker log rotation
 - **Cloudflare** DNS (proxy on) in front of both; plan: `domain.tld` → Vercel, `oci.domain.tld` (or failover) → OCI
 - Uptime check: GitHub Actions cron or UptimeRobot hitting `/api/health`
 
@@ -120,13 +131,14 @@ Skip `octicode`, `comp`, `2025-ehei-repositoy`, `Web-Tech`, `Sessions-cockies` u
 - `README.md`: local setup, env vars table, scripts, architecture diagram (Mermaid)
 - `docs/DEPLOY-VERCEL.md` and `docs/DEPLOY-OCI.md`
 - **In every deploy guide, label each command block with WHERE it runs (my PC / OCI VM / GitHub Actions) and WHICH folder** — e.g. `# 🖥️ PC — ~/projects/amdee-portfolio` or `# ☁️ OCI VM — /opt/portfolio`
-- `docker-compose.yml` + `Caddyfile` + `scripts/harden-vm.sh` (idempotent, commented)
+- `docker-compose.yml` (traefik, socket-proxy, app) + `traefik/traefik.yml` (static) + `traefik/dynamic/tls.yml` + `traefik/dynamic/middlewares.yml` + `scripts/harden-vm.sh` (idempotent, commented) + `scripts/check-cert-expiry.sh`
+- `docs/DEPLOY-OCI.md` must include: where to place the certificate files on the VM (`/opt/portfolio/certs`), permissions, how to replace/renew the certificate and reload Traefik without downtime, and how to verify TLS (`openssl s_client`, SSL Labs grade A+ target)
 
 ## Phases (stop after each one, summarise, and wait for my OK)
 
 1. **Scaffold** — repo, tooling, CI, security headers/CSP, i18n, theme, empty pages. Deploy to Vercel preview.
 2. **Content** — read my GitHub repos, draft all copy (EN then FR), case studies, services. Show me drafts with `TODO`s before building pages.
 3. **Features** — contact form (Turnstile + rate limit + Resend + Neon), GitHub stats, OG images, JSON-LD, sitemap, analytics. Tests + Lighthouse ≥ 95.
-4. **OCI** — Dockerfile, compose, Caddy, GHCR multi-arch build, SSH deploy workflow, VM hardening script and guide.
+4. **OCI** — Dockerfile, compose, Traefik + TLS certificate, GHCR multi-arch build, SSH deploy workflow, cert-expiry check, VM hardening script and guide.
 
 Rules: never commit secrets; never fabricate clients, testimonials, numbers or certifications; ask me when information is missing.

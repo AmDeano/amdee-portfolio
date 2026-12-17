@@ -3,7 +3,7 @@
 Personal portfolio and resume site of **Abdelilah Melhaoui (AmDee)**, Full Stack & DevOps engineer.
 
 Next.js 16 (App Router) · React 19 · TypeScript strict · Tailwind CSS v4 + shadcn/ui · next-intl (en, fr).
-Deploys to Vercel (primary) and, later, to an Oracle Cloud VM with Docker + Caddy.
+Deploys to Vercel (primary) and, later, to an Oracle Cloud VM with Docker behind Traefik v3 (own TLS certificate).
 
 ## Local setup
 
@@ -44,7 +44,7 @@ Validated at build time by `src/lib/env.ts`. See `.env.example`.
 flowchart LR
   U[Visitor] --> CF[Cloudflare DNS]
   CF --> V[Vercel]
-  CF -.phase 4.-> C[Caddy on OCI VM] -.-> D[Docker: Next standalone]
+  CF -.phase 4.-> C[Traefik v3 on OCI VM] -.-> D[Docker: Next standalone]
   subgraph App [Next.js app]
     P[proxy.ts<br/>locale + CSP nonce] --> R[Server-rendered pages /en /fr]
     A[Route handlers<br/>/api/health, contact, cv]

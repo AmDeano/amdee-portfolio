@@ -157,3 +157,34 @@
   background-size: 48px 48px;
   mask-image: linear-gradient(to bottom, black 70%, transparent);
 }
+
+/* Hover lift for primary cards: 2px, fast, pointer devices only. */
+@utility lift {
+  transition:
+    transform var(--duration-fast) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo);
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in oklch, var(--foreground) 30%, transparent);
+    }
+  }
+}
+
+/* Sections settle in as they enter the viewport. CSS scroll timeline only: no JS, no CLS
+   (transform/opacity), skipped where unsupported or with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main section[aria-labelledby] > div {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
